@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-labelledby="title">
+  <title id="title">Ishant Somani — Full-stack developer for web and mobile</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0.6">
+      <stop stop-color="#0c1028"/><stop offset=".54" stop-color="#20184c"/><stop offset="1" stop-color="#0b394b"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="1" y2="1">
+      <stop stop-color="#c9afff"/><stop offset=".52" stop-color="#9d7aff"/><stop offset="1" stop-color="#27e6e0"/>
+    </linearGradient>
+    <pattern id="stars" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c9b9ff" opacity=".18"/></pattern>
+    <clipPath id="frame"><rect width="960" height="280" rx="24"/></clipPath>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .orbit { animation: spin 36s linear infinite; transform-origin: 771px 140px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="280" fill="url(#sky)"/>
+    <rect width="960" height="280" fill="url(#stars)"/>
+    <g fill="none" stroke="url(#ice)">
+      <circle cx="771" cy="140" r="191" opacity=".15"/>
+      <circle cx="771" cy="140" r="152" opacity=".3"/>
+      <g class="orbit">
+        <ellipse cx="771" cy="140" rx="150" ry="66" transform="rotate(-32 771 140)" stroke-width="2"/>
+        <ellipse cx="771" cy="140" rx="150" ry="66" transform="rotate(32 771 140)" opacity=".65"/>
+        <circle cx="644" cy="219" r="7" fill="#57e9ee"/>
+        <circle cx="898" cy="219" r="5" fill="#c6acff"/>
+      </g>
+      <circle cx="771" cy="140" r="72" fill="#111833" stroke-width="2"/>
+      <path d="M746 121l-21 19 21 19m50-38 21 19-21 19m-16-50-18 62" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g font-family="Verdana, sans-serif">
+      <path d="M54 74h38" stroke="#5be5ec" stroke-width="4"/>
+      <text x="106" y="80" fill="#69e9ed" font-size="16" letter-spacing="3" font-weight="700">FULL-STACK DEVELOPER</text>
+      <text x="50" y="158" fill="white" font-size="66" font-weight="700" letter-spacing="-2">Ishant Somani</text>
+      <text x="54" y="210" fill="#d6cff6" font-size="23">Web interfaces · Mobile apps · APIs</text>
+    </g>
+  </g>
+</svg>
