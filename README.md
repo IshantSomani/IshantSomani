@@ -1,20 +1,20 @@
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Roboto+Slab&color=7F00FF&size=38&center=true&vCenter=true&width=800&height=80&lines=Hey+there!+%F0%9F%91%8B;I'm+Ishant+Somani;Full+Stack+Developer;Always+building+something" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Roboto+Slab&color=7F00FF&size=38&center=true&vCenter=true&width=800&height=80&lines=Hey+there!+%F0%9F%91%8B;I'm+Ishant+Somani;Full+Stack+Developer;Always+building+something" alt="Ishant Somani, Full Stack Developer" />
 </div>
 
 <br />
 
 <div align="center">
   <a href="https://www.linkedin.com/in/ishant-somani-973492217" target="_blank">
-    <img src="https://skillicons.dev/icons?i=linkedin" width="48" title="LinkedIn" />
+    <img src="https://skillicons.dev/icons?i=linkedin" width="48" title="LinkedIn" alt="LinkedIn" />
   </a>
   &nbsp;&nbsp;
   <a href="mailto:ishantsomani2003@gmail.com">
-    <img src="https://skillicons.dev/icons?i=gmail" width="48" title="Email" />
+    <img src="https://skillicons.dev/icons?i=gmail" width="48" title="Email" alt="Email" />
   </a>
   &nbsp;&nbsp;
   <a href="https://github.com/IshantSomani" target="_blank">
-    <img src="https://skillicons.dev/icons?i=github" width="48" title="GitHub" />
+    <img src="https://skillicons.dev/icons?i=github" width="48" title="GitHub" alt="GitHub" />
   </a>
 </div>
 
@@ -24,9 +24,9 @@
 ## 🛠️ Tech Stack
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,react,tailwind,redux" />
-  <img src="https://skillicons.dev/icons?i=nodejs,python,php,mongodb,mysql" />
-  <img src="https://skillicons.dev/icons?i=git,postman,figma,vercel,androidstudio,cloudinary" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,react,tailwind,redux" alt="HTML, CSS, JavaScript, React, Tailwind CSS, Redux" />
+  <img src="https://skillicons.dev/icons?i=nodejs,python,php,mongodb,mysql" alt="Node.js, Python, PHP, MongoDB, MySQL" />
+  <img src="https://skillicons.dev/icons?i=git,postman,figma,vercel,androidstudio,cloudinary" alt="Git, Postman, Figma, Vercel, Android Studio, Cloudinary" />
 </div>
 
 <br />
@@ -35,9 +35,9 @@
 ## 📈 GitHub Analytics
 
 <div align="center">
-  <img height="175em" src="https://github-readme-stats.vercel.app/api?username=IshantSomani&show_icons=true&theme=radical&include_all_commits=true&count_private=true&border_color=7F00FF&hide_border=false" />
+  <img height="175em" src="https://github-readme-stats.vercel.app/api?username=IshantSomani&show_icons=true&theme=radical&include_all_commits=true&count_private=true&border_color=7F00FF&hide_border=false" alt="GitHub contribution statistics for Ishant Somani" />
   &nbsp;
-  <img height="175em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=IshantSomani&theme=radical&layout=compact&border_color=7F00FF&langs_count=8&hide_border=false" />
+  <img height="175em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=IshantSomani&theme=radical&layout=compact&border_color=7F00FF&langs_count=8&hide_border=false" alt="Most-used languages across Ishant Somani’s GitHub repositories" />
 </div>
 
 <br />
