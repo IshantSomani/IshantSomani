@@ -38,6 +38,9 @@
 </table>
 
 <!-- PRIVATE_STACK_START -->
+### Languages I use in private repositories
+
+CSS · Dockerfile · HTML · JavaScript · MDX · PHP · PLpgSQL · Python · SCSS · Shell · TypeScript
 <!-- PRIVATE_STACK_END -->
 
 ## GitHub Activity
