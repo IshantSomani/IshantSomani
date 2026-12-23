@@ -8,40 +8,17 @@
 
 <table align="center">
   <tr>
-    <td width="66%" valign="middle">
-      <h3>Explore my portfolio</h3>
-      <p>I build web and mobile apps with React and React Native, backed by Node.js and Python APIs.</p>
-      <p><a href="https://ishantsomani.vercel.app/"><strong>Open my portfolio ↗</strong></a><br /><sub>On desktop? Scan the code to continue on your phone.</sub></p>
+    <td width="72%" valign="middle">
+      <h3><a href="https://ishantsomani.vercel.app/">Explore my portfolio ↗</a></h3>
+      <p>I build web and mobile apps with React and React Native. Visit my portfolio for my work, experience, and the tools I use to build products.</p>
+      <p><a href="https://ishantsomani.vercel.app/maker-kits"><strong>Maker’s Kit</strong></a> &nbsp;·&nbsp; <a href="https://ishantsomani.vercel.app/templates"><strong>Templates</strong></a></p>
     </td>
-    <td align="center"><a href="https://ishantsomani.vercel.app/"><img width="188" src="./portfolio-qr.svg" alt="Scan or click to open Ishant Somani’s portfolio" /></a></td>
+    <td align="center" valign="middle">
+      <a href="https://ishantsomani.vercel.app/"><img width="164" src="./portfolio-qr.svg" alt="Open Ishant Somani’s portfolio" /></a><br />
+      <sub>Scan to open on mobile</sub>
+    </td>
   </tr>
 </table>
-
-## JavaScript Challenge
-
-What order will these three messages appear in?
-
-```js
-setTimeout(() => console.log('Orbit'), 0)
-Promise.resolve().then(() => console.log('Launch'))
-console.log('Ready')
-```
-
-<details>
-<summary>Get a hint</summary>
-
-A zero-delay timer still waits for the current script to finish. What happens to a resolved promise in the meantime?
-
-</details>
-
-<details>
-<summary>Reveal the answer</summary>
-
-**Ready → Launch → Orbit**
-
-The browser logs **Ready** immediately. It then runs the promise callback as a microtask before moving on to the timer callback.
-
-</details>
 
 ## Tech Stack
 
