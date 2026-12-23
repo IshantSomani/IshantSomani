@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
       - name: Read the public contribution calendar
@@ -43,7 +43,9 @@ jobs:
         run: |
           import json
           import os
+          import re
           from datetime import date, timedelta
+          from urllib.request import urlopen
           from pathlib import Path
           from xml.etree import ElementTree
 
@@ -53,6 +55,28 @@ jobs:
           days = [(date.fromisoformat(day['date']), day['contributionCount'])
                   for week in calendar['weeks'] for day in week['contributionDays']]
           total = sum(count for _, count in days)
+          print(f'API calendar: {len(days)} days, {total} contributions, reported {calendar["totalContributions"]}')
+          if total == 0 or len(days) < 365:
+              # The public profile can include anonymized contributions missing from the API.
+              owner = os.environ['GITHUB_REPOSITORY_OWNER']
+              with urlopen(f'https://github.com/users/{owner}/contributions', timeout=30) as response:
+                  html = response.read().decode()
+              dates = {}
+              for cell in re.findall(r'<td\b[^>]*>', html):
+                  day = re.search(r'data-date="([\d-]+)"', cell)
+                  key = re.search(r'\bid="([^"]+)"', cell)
+                  if day and key:
+                      dates[key[1]] = date.fromisoformat(day[1])
+              public = []
+              for key, count in re.findall(r'<tool-tip[^>]* for="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions?', html):
+                  if key in dates:
+                      public.append((dates[key], 0 if count == 'No' else int(count.replace(',', ''))))
+              public.sort()
+              print(f'Public profile: {len(public)} days, {sum(n for _, n in public)} contributions')
+              if len(public) >= 365 and sum(n for _, n in public) > total:
+                  days = public
+                  total = sum(n for _, n in days)
+                  calendar['totalContributions'] = total
           if len(days) < 365 or total != calendar['totalContributions'] or not total:
               raise ValueError('Missing or inconsistent calendar. Keeping previous dashboard.')
           if any(b[0] - a[0] != timedelta(days=1) for a, b in zip(days, days[1:])):
