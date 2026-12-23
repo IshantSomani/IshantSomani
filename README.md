@@ -39,11 +39,24 @@
   </tr>
 </table>
 
-<h2 align="center">GitHub Activity</h2>
+<h2 align="center">GitHub Stats</h2>
 
 <p align="center">
-  <a href="https://github.com/IshantSomani#contribution-activity"><img src="https://streak-stats.demolab.com?user=IshantSomani&amp;theme=transparent&amp;hide_border=true&amp;ring=8957E5&amp;fire=8957E5&amp;currStreakLabel=8957E5" alt="GitHub contribution streak for Ishant Somani" /></a>
+  <img src="https://img.shields.io/badge/Contributions-1%2C345-7C3AED?style=for-the-badge&amp;labelColor=10152B" alt="1,345 contributions" />
+  <img src="https://img.shields.io/badge/Active%20days-192-0E7490?style=for-the-badge&amp;labelColor=10152B" alt="192 active days" />
+  <img src="https://img.shields.io/badge/Longest%20streak-18%20days-4338CA?style=for-the-badge&amp;labelColor=10152B" alt="Longest streak of 18 days" />
 </p>
+<p align="center"><sub>GitHub contribution calendar · December 21, 2025 – December 23, 2026</sub></p>
+
+<p align="center">
+  <img width="460" src="https://github-readme-stats.vercel.app/api/top-langs/?username=IshantSomani&amp;bg_color=10152B&amp;title_color=B794FF&amp;text_color=E2E8F0&amp;icon_color=22D3EE&amp;border_color=4338CA&amp;border_radius=14&amp;layout=compact&amp;langs_count=6&amp;card_width=390" alt="Most Used Languages in Ishant Somani’s public repositories" />
+</p>
+
+<h3 align="center">Weekly Contribution Graph</h3>
+
+<img width="100%" src="https://quickchart.io/chart?width=850&amp;height=240&amp;backgroundColor=%2310152B&amp;c=%7B%22type%22%3A%22line%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22Oct%201%22%2C%22Oct%208%22%2C%22Oct%2015%22%2C%22Oct%2022%22%2C%22Oct%2029%22%2C%22Nov%205%22%2C%22Nov%2012%22%2C%22Nov%2019%22%2C%22Nov%2026%22%2C%22Dec%203%22%2C%22Dec%2010%22%2C%22Dec%2017%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B58%2C31%2C42%2C49%2C89%2C18%2C63%2C91%2C71%2C61%2C55%2C44%5D%2C%22borderColor%22%3A%22%2322D3EE%22%2C%22backgroundColor%22%3A%22rgba(124%2C58%2C237%2C0.35)%22%2C%22pointBackgroundColor%22%3A%22%23C4B5FD%22%2C%22pointRadius%22%3A4%2C%22lineTension%22%3A0.28%7D%5D%7D%2C%22options%22%3A%7B%22layout%22%3A%7B%22padding%22%3A18%7D%2C%22legend%22%3A%7B%22display%22%3Afalse%7D%2C%22scales%22%3A%7B%22xAxes%22%3A%5B%7B%22ticks%22%3A%7B%22fontColor%22%3A%22%23E2E8F0%22%7D%2C%22gridLines%22%3A%7B%22display%22%3Afalse%7D%7D%5D%2C%22yAxes%22%3A%5B%7B%22ticks%22%3A%7B%22min%22%3A0%2C%22max%22%3A100%2C%22stepSize%22%3A25%2C%22fontColor%22%3A%22%23C4B5FD%22%7D%2C%22gridLines%22%3A%7B%22color%22%3A%22%2328335A%22%7D%7D%5D%7D%2C%22plugins%22%3A%7B%22datalabels%22%3A%7B%22display%22%3Atrue%2C%22align%22%3A%22top%22%2C%22color%22%3A%22%23E2E8F0%22%7D%7D%7D%7D" alt="Weekly contributions beginning October 1, 2026: 58, 31, 42, 49, 89, 18, 63, 91, 71, 61, 55, 44" />
+
+<p align="center"><sub>October 1 – December 23, 2026 · Weekly totals</sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/IshantSomani/IshantSomani/blob/output/github-snake-dark.svg" />
