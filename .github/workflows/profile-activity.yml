@@ -31,10 +31,10 @@ jobs:
             echo "::error::Add PROFILE_TOKEN in repository Actions secrets and run this workflow again."
             exit 1
           fi
-          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" -f query='
-            query($login: String!) {
-              viewer { login }
-              user(login: $login) {
+          gh api graphql -f query='
+            query {
+              viewer {
+                login
                 contributionsCollection {
                   contributionCalendar {
                     totalContributions
@@ -56,13 +56,16 @@ jobs:
           data = json.loads(source.read_text())['data']
           if data['viewer']['login'].lower() != os.environ['GITHUB_REPOSITORY_OWNER'].lower():
               raise ValueError('PROFILE_TOKEN must belong to the profile owner')
-          user = data['user']
+          user = data['viewer']
           calendar = user['contributionsCollection']['contributionCalendar']
           days = [(date.fromisoformat(day['date']), day['contributionCount'])
                   for week in calendar['weeks'] for day in week['contributionDays']]
           total = sum(count for _, count in days)
-          if len(days) < 365 or total != calendar['totalContributions'] or not total:
-              raise ValueError('Missing or inconsistent calendar. Keeping previous dashboard.')
+          if len(days) < 365 or total != calendar['totalContributions']:
+              raise ValueError('GitHub returned an incomplete or inconsistent calendar.')
+          if not total:
+              print('::warning::GitHub returned zero contributions. Keeping the previous dashboard.')
+              raise SystemExit(0)
           if any(b[0] - a[0] != timedelta(days=1) for a, b in zip(days, days[1:])):
               raise ValueError('Incomplete calendar')
 
@@ -175,6 +178,8 @@ jobs:
           end = '<!-- PRIVATE_STACK_END -->'
           if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
               raise SystemExit('Check private stack markers in README.md')
+          if not languages:
+              print('::warning::No supported private languages returned. Check repository visibility.')
           section = ''
           if languages:
               section = '### Languages I use in private repositories\n\n'
