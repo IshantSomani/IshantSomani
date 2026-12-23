@@ -6,7 +6,42 @@
   <a href="https://github.com/IshantSomani?tab=repositories"><img src="https://img.shields.io/badge/Repositories-0E7490?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Browse repositories" /></a>
 </p>
 
-I build web and mobile apps with React and React Native. I also write the APIs behind them in Node.js and Python. My work ranges from browser-based design tools to checkout flows and AI-assisted writing.
+<table align="center">
+  <tr>
+    <td width="66%" valign="middle">
+      <h3>Explore my portfolio</h3>
+      <p>I build web and mobile apps with React and React Native, backed by Node.js and Python APIs.</p>
+      <p><a href="https://ishantsomani.vercel.app/"><strong>Open my portfolio ↗</strong></a><br /><sub>On desktop? Scan the code to continue on your phone.</sub></p>
+    </td>
+    <td align="center"><a href="https://ishantsomani.vercel.app/"><img width="188" src="./portfolio-qr.svg" alt="Scan or click to open Ishant Somani’s portfolio" /></a></td>
+  </tr>
+</table>
+
+## JavaScript Challenge
+
+What order will these three messages appear in?
+
+```js
+setTimeout(() => console.log('Orbit'), 0)
+Promise.resolve().then(() => console.log('Launch'))
+console.log('Ready')
+```
+
+<details>
+<summary>Get a hint</summary>
+
+A zero-delay timer still waits for the current script to finish. What happens to a resolved promise in the meantime?
+
+</details>
+
+<details>
+<summary>Reveal the answer</summary>
+
+**Ready → Launch → Orbit**
+
+The browser logs **Ready** immediately. It then runs the promise callback as a microtask before moving on to the timer callback.
+
+</details>
 
 ## Tech Stack
 
@@ -24,6 +59,9 @@ I build web and mobile apps with React and React Native. I also write the APIs b
     <td><img src="https://skillicons.dev/icons?i=figma,git,postman,vite,vercel" alt="Figma, Git, Postman, Vite and Vercel" /></td>
   </tr>
 </table>
+
+<!-- PRIVATE_STACK_START -->
+<!-- PRIVATE_STACK_END -->
 
 ## GitHub Activity
 
