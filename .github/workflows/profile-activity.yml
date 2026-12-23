@@ -1,0 +1,120 @@
+name: Refresh profile activity
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-activity.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read the public contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/calendar.json"
+      - name: Draw activity dashboard
+        shell: python
+        run: |
+          import json
+          import os
+          from datetime import date, timedelta
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          source = Path(os.environ['RUNNER_TEMP']) / 'calendar.json'
+          user = json.loads(source.read_text())['data']['user']
+          calendar = user['contributionsCollection']['contributionCalendar']
+          days = [(date.fromisoformat(day['date']), day['contributionCount'])
+                  for week in calendar['weeks'] for day in week['contributionDays']]
+          total = sum(count for _, count in days)
+          if len(days) < 365 or total != calendar['totalContributions'] or not total:
+              raise ValueError('Missing or inconsistent calendar. Keeping previous dashboard.')
+          if any(b[0] - a[0] != timedelta(days=1) for a, b in zip(days, days[1:])):
+              raise ValueError('Incomplete calendar')
+
+          longest = streak = active = 0
+          for _, count in days:
+              if count:
+                  active += 1
+                  streak += 1
+                  longest = max(longest, streak)
+              else:
+                  streak = 0
+
+          recent = days[-84:]
+          weeks = [recent[i:i+7] for i in range(0, 84, 7)]
+          values = [sum(count for _, count in week) for week in weeks]
+          peak = max(1, max(values))
+          start, end = days[0][0], days[-1][0]
+          svg = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" width="960" height="412" role="img">
+            <title>GitHub stats and weekly contributions</title>
+            <defs>
+              <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#201945"/><stop offset="1" stop-color="#091a30"/></linearGradient>
+              <linearGradient id="line"><stop stop-color="#ac89ff"/><stop offset="1" stop-color="#37e0e6"/></linearGradient>
+              <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#8b5cf6" stop-opacity=".48"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".03"/></linearGradient>
+            </defs>
+            <rect width="960" height="412" rx="24" fill="url(#panel)"/>
+            <g font-family="Verdana, sans-serif" fill="#eef2ff">''']
+
+          def label(x, y, text, size=15, color='#cbd5ef', align='middle', weight=400):
+              svg.append(f'<text x="{x}" y="{y}" text-anchor="{align}" fill="{color}" font-size="{size}" font-weight="{weight}">{text}</text>')
+
+          label(36, 38, 'GITHUB STATS', 16, '#bda5ff', 'start', 700)
+          label(924, 38, f'{start:%d %b %Y} – {end:%d %b %Y}', align='end')
+          metrics = [('Contributions', f'{total:,}'), ('Active days', active), ('Longest streak', f'{longest} days')]
+          for i, (name, value) in enumerate(metrics):
+              x = 160 + i * 320
+              label(x, 95, value, 38, '#ffffff', weight=700)
+              label(x, 124, name, 17, '#a5e9ee')
+          svg.append('<path d="M320 64V128 M640 64V128 M36 151H924" stroke="#42456a"/>')
+          label(36, 185, 'WEEKLY CONTRIBUTIONS', 16, '#bda5ff', 'start', 700)
+          label(924, 185, f'Last 12 weeks · {sum(values):,} total', align='end')
+          points = [(62 + index * 76, 350 - round(113 * value / peak)) for index, value in enumerate(values)]
+          for y in (237, 294, 350):
+              svg.append(f'<path d="M40 {y}H920" stroke="#353653" stroke-dasharray="4 5"/>')
+          path = 'M' + ' L'.join(f'{x} {y}' for x, y in points)
+          svg.append(f'<path d="{path} V350 H62 Z" fill="url(#fill)"/>')
+          svg.append(f'<path d="{path}" stroke="url(#line)" stroke-width="4" stroke-linejoin="round" fill="none"/>')
+          for (x, y), week, value in zip(points, weeks, values):
+              svg.append(f'<circle cx="{x}" cy="{y}" r="5" fill="#e3d9ff"/>')
+              label(x, y - 14, value, 16, '#ffffff', weight=700)
+              label(x, 382, week[0][0].strftime('%b %d'), 14)
+          svg.append('</g></svg>')
+          content = '\n'.join(svg) + '\n'
+          ElementTree.fromstring(content)
+          Path('profile-activity.svg').write_text(content, encoding='utf-8')
+      - name: Publish updated activity
+        run: |
+          git add -- profile-activity.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh GitHub activity dashboard'
+          git pull --rebase origin main
+          git push origin HEAD:main
