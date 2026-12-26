@@ -40,7 +40,7 @@
 <!-- PRIVATE_STACK_START -->
 ### Languages I use in private repositories
 
-C · C# · CSS · Dart · Dockerfile · Go · HTML · Java · JavaScript · Kotlin · Lua · MDX · PHP · PLpgSQL · Python · Ruby · Rust · Scala · SCSS · Shell · Swift · TypeScript · Vue
+C · C# · CSS · Dart · Dockerfile · Go · HTML · Java · JavaScript · Kotlin · Lua · MDX · PHP · PLpgSQL · PowerShell · Python · Ruby · Rust · Scala · SCSS · Shell · Swift · TypeScript · Vue
 <!-- PRIVATE_STACK_END -->
 
 ## GitHub Activity
